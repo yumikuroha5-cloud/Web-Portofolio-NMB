@@ -74,7 +74,7 @@ window.PORTFOLIO = {
       id: "web", cat: "web",
       title: ["ExamForgeTest", "ExamForgeTest"],
       desc: ["Platform latihan ujian interaktif yang mengubah kisi-kisi menjadi soal latihan, kapan saja dan di mana saja.", "An interactive exam practice platform that converts syllabi into practice questions, anytime and anywhere."],
-      tech: ["HTML", "CSS", "JavaScript"],
+      tech: ["HTML"],
       thumb: "https://uploads.scratch.mit.edu/get_image/project/1445873585_480x360.png",
       play: "https://yumikuroha5-cloud.github.io/BudiExamTest/",
       live: "https://yumikuroha5-cloud.github.io/BudiExamTest/", source: "https://yumikuroha5-cloud.github.io/BudiExamTest/",
