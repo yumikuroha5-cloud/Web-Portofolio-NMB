@@ -20,7 +20,7 @@ window.PORTFOLIO = {
     email: "yumikuroha5@gmail.com",             // TODO: your real email
     github: "https://github.com/yumikuroha5-cloud",  // TODO
     linkedin: "https://www.linkedin.com/in/your-username", // TODO
-    cv: "assets/documents/CV-Nur-Mukti-Budiman.pdf",       // replace the PDF
+    cv: "assets/documents/CV_Nur_Mukti_Budiman.pdf",       // replace the PDF
     location: ["Indonesia", "Indonesia"],
     school: ["SMK Negeri 2", "SMK Negeri 2"],   // EDIT: add the city / full school name if you want, e.g. ["SMK Negeri 2 Kota ...", "SMK Negeri 2 ... Vocational High School"]
     major: ["PPLG — Pengembangan Perangkat Lunak dan Gim", "PPLG — Software and Game Development"],
