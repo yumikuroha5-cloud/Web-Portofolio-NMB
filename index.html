@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Voyager Archive — Nur Mukti Budiman</title>
+  <meta name="description" content="Personal developer portfolio of Nur Mukti Budiman, PPLG student. A message from Earth.">
+  <meta name="theme-color" content="#05070f">
+  <link rel="canonical" href="https://toppatclan95-afk.github.io/Portofolio-Budi/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Voyager Archive — Nur Mukti Budiman">
+  <meta property="og:description" content="Personal developer portfolio of Nur Mukti Budiman, PPLG student. A message from Earth.">
+  <meta property="og:url" content="https://toppatclan95-afk.github.io/Portofolio-Budi/">
+  <meta property="og:image" content="https://toppatclan95-afk.github.io/Portofolio-Budi/assets/images/profile.jpg">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Voyager Archive — Nur Mukti Budiman">
+  <meta name="twitter:description" content="Personal developer portfolio of Nur Mukti Budiman, PPLG student. A message from Earth.">
+  <meta name="twitter:image" content="https://toppatclan95-afk.github.io/Portofolio-Budi/assets/images/profile.jpg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23d6b26a'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%2305070f'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem("theme")||"dark"}catch(e){}</script>
+  <!-- Three.js r160 is self-hosted in js/vendor (no CDN). If it fails, the page falls back to 2D drawings. -->
+  <script type="importmap">{"imports":{"three":"./js/vendor/three/build/three.module.min.js","three/addons/":"./js/vendor/three/examples/jsm/"}}</script>
+</head>
+<body class="is-loading">
+
+<!-- Shared 2D Voyager drawing (used by the loader and as a fallback when 3D is unavailable) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="voy" viewBox="0 0 320 220"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round">
+  <ellipse cx="86" cy="104" rx="64" ry="64"/><ellipse cx="86" cy="104" rx="42" ry="42" stroke-opacity=".5"/><ellipse cx="86" cy="104" rx="20" ry="20" stroke-opacity=".5"/>
+  <path d="M86 104 L128 78 M86 104 L128 130 M86 104 L130 104" stroke-opacity=".6"/><path d="M130 84 l22 -8 l14 20 l-6 24 l-26 4 l-12 -18z"/><path d="M152 76 L166 96 M166 120 L140 124" stroke-opacity=".5"/>
+  <path d="M166 100 H300"/><path d="M300 92 v16 M292 92 h16 v16 h-16z" stroke-opacity=".8"/><path d="M170 98 L236 38 M236 38 l-8 -2 m8 2 l2 8"/><circle cx="236" cy="36" r="4"/>
+  <path d="M172 104 L226 172 M226 172 l-8 -2 m8 2 l-1 -9"/><rect x="222" y="170" width="14" height="8"/><path d="M120 150 L150 188" stroke-opacity=".6"/><rect x="146" y="186" width="16" height="9" stroke-opacity=".6"/>
+</g></symbol></svg>
+
+<!-- LOADING: an alien hand tries to start the Golden Record; Voyager aims at a small blue Earth -->
+<div id="loader" role="status" aria-live="polite">
+  <div class="ld-scene" id="ldScene" aria-hidden="true">
+    <svg class="ld-beam" viewBox="0 0 100 100" preserveAspectRatio="none"><line id="ldBeam" x1="68.5" y1="13.8" x2="10" y2="86"/></svg>
+    <div class="ld-wave"><i></i><i></i><i></i></div>
+    <div class="ld-record" id="ldRecord"><img src="assets/images/golden-record.webp" alt="" width="560" height="560"></div>
+    <div class="stylus"></div>
+    <div class="ld-voy" id="ldVoy"><svg viewBox="0 0 320 220"><use href="#voy"/></svg></div>
+    <i class="ld-earth" id="ldEarth"></i>
+  </div>
+  <p class="ld-text mono" id="ldText">INITIALIZING PERSONAL ARCHIVE...</p>
+  <div class="ld-actions"><button class="ld-skip mono" id="ldSound" type="button">SOUND</button><button class="ld-skip mono" id="ldSkip" type="button" data-i18n="skip_load">Skip</button></div>
+</div>
+
+<script>
+/* Failsafe: Skip works as soon as it is visible; the loader leaves after 8s even if script.js or the 3D scene never load. */
+(function(){var l=document.getElementById("loader");if(!l)return;function go(){l.classList.add("done");document.body.classList.remove("is-loading");}
+document.getElementById("ldSkip").addEventListener("click",go);setTimeout(go,8000);})();
+</script>
+
+<!-- PERSISTENT BACKGROUND -->
+<canvas id="stars" aria-hidden="true"></canvas>
+<div class="cosmos" aria-hidden="true">
+  <i class="galaxy g1"></i><i class="galaxy g2"></i><i class="galaxy g3"></i>
+  <svg class="orbits" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="currentColor" stroke-dasharray="3 9"><ellipse cx="500" cy="500" rx="470" ry="210" transform="rotate(-18 500 500)"/><ellipse cx="500" cy="500" rx="360" ry="140" transform="rotate(24 500 500)"/><ellipse cx="500" cy="500" rx="560" ry="300" transform="rotate(-50 500 500)"/></g></svg>
+  <div class="signal"><i></i><i></i><i></i></div>
+  <div class="voyager" id="voyager"><canvas id="bgVoyager"></canvas><svg class="fb" viewBox="0 0 320 220"><use href="#voy"/></svg></div>
+</div>
+
+<a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+
+<header class="topbar" id="topbar">
+  <div class="wrap bar">
+    <a class="brand" href="#home" aria-label="Voyager Archive"><span class="brand-disc" aria-hidden="true"></span><span class="brand-name">Voyager Archive</span></a>
+    <div class="tools">
+      <div class="tg">
+        <button class="icon-btn mono" id="langBtn" type="button" data-i18n-aria="lang">ID</button>
+        <div class="accent">
+          <button class="icon-btn" id="accentBtn" type="button" aria-expanded="false" aria-controls="accentPop" data-i18n-aria="accent"><i data-lucide="palette"></i></button>
+          <div class="accent-pop" id="accentPop" role="group" data-i18n-aria="accent"></div>
+        </div>
+      </div>
+      <div class="tg">
+        <button class="icon-btn" id="soundBtn" type="button" data-i18n-aria="sound"><i data-lucide="volume-2"></i></button>
+        <button class="icon-btn" id="themeBtn" type="button" data-i18n-aria="theme"><i data-lucide="sun-moon"></i></button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- NAVIGATION: a floating dock at the bottom. Each shortcut keeps its symbol from the Golden Record cover -->
+<nav class="dock" id="dock" aria-label="Main"><ul id="dockItems"></ul></nav>
+
+<main id="main">
+  <!-- HOME -->
+  <section id="home" class="hero wrap">
+    <div class="hero-copy">
+      <h1 class="site-title">VOYAGER ARCHIVE</h1>
+      <p class="site-sub mono">PERSONAL PORTFOLIO</p>
+      <p class="hello" data-i18n="hello">HELLO, EXPLORER.</p>
+      <p class="owner-name" data-owner="name"></p>
+      <p class="lead" data-i18n="intro"></p>
+      <ul class="facts" id="heroFacts"></ul>
+      <div class="cta">
+        <a class="btn primary" href="#projects"><span data-i18n="cta_work"></span><i data-lucide="arrow-down"></i></a>
+        <a class="btn" href="#contact"><span data-i18n="cta_contact"></span><i data-lucide="send"></i></a>
+        <button class="btn" id="playHero" type="button" hidden><span data-i18n="cta_play"></span><i data-lucide="gamepad-2"></i></button>
+      </div>
+      <ul class="status mono" aria-label="Transmission status">
+        <li><b class="dot"></b>TRANSMISSION STATUS: ACTIVE</li><li>ORIGIN: EARTH</li><li>ARCHIVE: PERSONAL</li><li>SIGNAL: CONNECTED</li>
+      </ul>
+    </div>
+    <div class="hero-card">
+      <div class="orbit-wrap" id="portraitCard">
+        <i class="aura"></i>
+        <svg class="orbit-svg" id="orbitSvg" viewBox="0 0 420 420" aria-hidden="true">
+          <circle class="ring o3" cx="210" cy="210" r="205"/>
+          <g transform="rotate(36 210 210)"><ellipse class="o2" cx="210" cy="210" rx="168" ry="118"/><circle class="p" r="3"><animateMotion dur="22s" repeatCount="indefinite" path="M42 210a168 118 0 1 0 336 0a168 118 0 1 0-336 0"/></circle></g>
+          <g transform="rotate(-22 210 210)"><ellipse class="o1" cx="210" cy="210" rx="198" ry="70"/><circle class="p" r="2.4"><animateMotion dur="15s" begin="-6s" repeatCount="indefinite" path="M12 210a198 70 0 1 0 396 0a198 70 0 1 0-396 0"/></circle></g>
+          <circle class="p" r="3.2"><animateMotion dur="30s" repeatCount="indefinite" path="M5 210a205 205 0 1 0 410 0a205 205 0 1 0-410 0"/></circle>
+        </svg>
+        <canvas class="orbit-canvas back" id="orbBack" aria-hidden="true"></canvas>
+        <figure class="pcard" id="pcard" role="button" tabindex="0" data-i18n-aria="push">
+          <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+          <img id="portraitImg" src="assets/images/profile.jpg" alt="" width="640" height="960" decoding="async" fetchpriority="high">
+          <div class="ptag mono"><span>DEEP SPACE ID</span><span>NMB-001</span></div>
+          <figcaption class="mono"><b data-owner="name"></b><span>SUBJECT: HUMAN · PPLG</span></figcaption>
+        </figure>
+        <canvas class="orbit-canvas front" id="orbFront" aria-hidden="true"></canvas>
+      </div>
+      <p class="push-hint mono" data-i18n="push_hint"></p>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="section wrap">
+    <header class="sec-head reveal"><h2 data-i18n="about_title"></h2><span class="sec-tag mono">ARCHIVE FILE: ABOUT</span></header>
+    <div class="about-grid">
+      <div class="record-id card reveal" id="reconCard">
+        <div class="recon-frame">
+          <canvas id="wave" aria-hidden="true"></canvas>
+          <div class="recon-view"><canvas id="recon" role="img" aria-label="Portrait reconstructed from scan lines"></canvas><i class="scanline" id="scanline"></i></div>
+        </div>
+        <p class="recon-log mono" id="reconLog" aria-live="polite">IMAGE TRANSMISSION: RECEIVED</p>
+        <button class="btn small" id="reconReplay" type="button"><i data-lucide="rotate-ccw"></i><span data-i18n="recon_replay"></span></button>
+      </div>
+      <div class="about-copy reveal">
+        <p data-i18n="about_p1"></p><p data-i18n="about_p2"></p>
+        <dl class="record-list" id="aboutList"></dl>
+        <figure class="hydrogen">
+          <svg viewBox="0 0 220 70" fill="none" stroke="currentColor" stroke-width="1.3" role="img" aria-label="Hydrogen transition diagram"><circle cx="40" cy="35" r="20"/><circle cx="40" cy="35" r="3" fill="currentColor"/><path d="M40 35 L40 19" stroke-opacity=".6"/><path d="M60 35 H160" stroke-dasharray="3 4"/><circle cx="180" cy="35" r="20"/><circle cx="180" cy="35" r="3" fill="currentColor"/><path d="M180 35 L180 51" stroke-opacity=".6"/><path d="M36 14 l4 -6 l4 6 M176 56 l4 6 l4 -6"/></svg>
+          <figcaption class="mono" data-i18n="about_h2"></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" class="section wrap">
+    <header class="sec-head reveal"><h2 data-i18n="skills_title"></h2><span class="sec-tag mono">ARCHIVE FILE: SKILLS</span></header>
+    <p class="note reveal" data-i18n="skills_note"></p>
+    <div class="skills-grid">
+      <div class="card reveal"><h3 data-i18n="tech"></h3><ul class="bars" id="techBars"></ul></div>
+      <div class="card reveal"><h3 data-i18n="soft"></h3><ul class="bars" id="softBars"></ul></div>
+    </div>
+    <ul class="stats" id="stats"></ul>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="section wrap">
+    <header class="sec-head reveal"><h2 data-i18n="projects_title"></h2><span class="sec-tag mono">ARCHIVE FILE: PROJECTS</span></header>
+    <div class="proj-tools reveal">
+      <label class="search"><i data-lucide="search"></i><input id="search" type="search" autocomplete="off" data-i18n-ph="search_ph" data-i18n-aria="search_l"></label>
+      <div class="chips" id="chips" role="group" data-i18n-aria="filter_l"></div>
+    </div>
+    <div class="proj-grid" id="projGrid"></div>
+    <p class="empty" id="projEmpty" hidden></p>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience" class="section wrap">
+    <header class="sec-head reveal"><h2 data-i18n="exp_title"></h2><span class="sec-tag mono">ARCHIVE FILE: LOG</span></header>
+    <ol class="timeline" id="timeline"></ol>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education" class="section wrap">
+    <header class="sec-head reveal"><h2 data-i18n="edu_title"></h2><span class="sec-tag mono">ARCHIVE FILE: EDUCATION</span></header>
+    <div class="card edu reveal" id="eduCard"></div>
+    <div class="sub-head reveal"><h3 class="sub" data-i18n="certs"></h3>
+      <div class="cert-nav"><button class="icon-btn" id="certPrev" type="button" data-i18n-aria="prev"><i data-lucide="chevron-left"></i></button><button class="icon-btn" id="certNext" type="button" data-i18n-aria="next"><i data-lucide="chevron-right"></i></button></div></div>
+    <div class="cert-row" id="certGrid" tabindex="0" role="region" data-i18n-aria="certs"></div>
+    <div class="two-col">
+      <div class="card reveal"><h3 data-i18n="awards"></h3><ul class="plain" id="awardList"></ul></div>
+      <div class="card reveal"><h3 data-i18n="trainings"></h3><ul class="plain" id="trainList"></ul></div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="section wrap">
+    <header class="sec-head reveal"><h2 data-i18n="contact_title"></h2><span class="sec-tag mono">ARCHIVE FILE: CONTACT</span></header>
+    <div class="contact-grid">
+      <div class="reveal">
+        <p class="lead" data-i18n="contact_lead"></p>
+        <div class="link-panel card" id="linkPanel">
+          <canvas id="linkCanvas" aria-hidden="true"></canvas>
+          <svg class="link-fb" viewBox="0 0 320 220" aria-hidden="true"><use href="#voy"/></svg><i class="link-fb-earth" aria-hidden="true"></i>
+          <span class="link-tag mono" id="tagVoy">VOYAGER 1</span><span class="link-tag earth mono" id="tagEarth">EARTH</span>
+          <p class="link-status mono" id="linkStatus" aria-live="polite">STANDBY · START TYPING TO CALL VOYAGER</p>
+        </div>
+        <ul class="links" id="contactLinks"></ul>
+        <figure class="pulsar"><svg id="pulsar" viewBox="0 0 200 200" fill="none" stroke="currentColor" role="img" aria-label="Pulsar map"></svg><figcaption class="mono" data-i18n="pulsar_cap"></figcaption></figure>
+      </div>
+      <form class="card reveal" id="contactForm" novalidate>
+        <label><span data-i18n="f_name"></span><input name="name" required autocomplete="name"></label>
+        <label><span data-i18n="f_email"></span><input name="email" type="email" required autocomplete="email"></label>
+        <label><span data-i18n="f_msg"></span><textarea name="message" rows="5" required></textarea></label>
+        <button class="btn primary" type="submit"><span data-i18n="send"></span><i data-lucide="mail"></i></button>
+        <p class="form-msg mono" id="formMsg" role="status" aria-live="polite"></p>
+        <p class="form-fallback" id="formFallback" hidden><span data-i18n="no_mail_app"></span> <a id="fbAddr" href="#"></a> <button class="btn small" id="copyMail" type="button" data-i18n="copy_email"></button></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap foot">
+    <p class="signal-line">A SMALL SIGNAL FROM A SMALL PLANET, IN A VAST UNIVERSE.</p>
+    <p class="mono">THIS IS MY RECORD. THIS IS MY STORY. A MESSAGE FROM EARTH.</p>
+    <nav class="foot-nav" aria-label="Footer"><a href="#home" data-i18n="nav_home"></a><a href="#about" data-i18n="nav_about"></a><a href="#projects" data-i18n="nav_projects"></a><a href="#contact" data-i18n="nav_contact"></a></nav>
+    <div class="foot-social" id="footSocial"></div>
+    <p class="copy">© <span id="year"></span> <span data-owner="name"></span>. <span data-i18n="rights"></span></p>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" data-i18n-aria="top"><i data-lucide="arrow-up"></i></button>
+<dialog id="modal" aria-labelledby="modalTitle"><button class="modal-x icon-btn" id="modalX" type="button" data-i18n-aria="close"><i data-lucide="x"></i></button><div id="modalBody"></div></dialog>
+
+<script src="js/vendor/lucide.min.js" id="lucideJs" async></script>
+<script src="js/config.js"></script>
+<script src="js/script.js" defer></script>
+<script type="module" src="js/voyager3d.js"></script>
+</body>
+</html>
