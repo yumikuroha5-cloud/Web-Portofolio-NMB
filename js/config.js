@@ -12,6 +12,14 @@
    - Experience ............................... timeline   (copy a block)
    - Certificates (done or in progress) ....... certificates (copy a block)
    - All page texts in both languages ......... ui
+   - Project DETAILS (the pop-up) ............. projects -> details   (see "PROJECT DETAILS" below)
+
+   PROJECT DETAILS, HOW IT WORKS
+   Every project has a  details: { ... }  block. Each line is  key: ["Indonesia", "English"].
+   - Write text between the quotes to SHOW that section.
+   - Leave  ["", ""]  to HIDE that section for that project (needs the small script.js change).
+   - The "Technologies" section fills itself from the project's  tech: [...]  list.
+   - The headings and their order are set once, in  detailFields  (further down).
    ========================================================================== */
 window.PORTFOLIO = {
   owner: {
@@ -55,7 +63,7 @@ window.PORTFOLIO = {
 
   /* Projects. Use "#" for demo/source until you have real links.
      To add a GAME project later: copy a block, set cat: "game", add a thumbnail in assets/images/projects/.
-     Optional: add details: { background: [...], objectives: [...], ... } to override the default text. */
+     Each project has its own  details: { ... }  block: that is where you write the pop-up text. */
   projects: [
     {
       /* YOUR GAME (real). EDIT the title and desc below, then it is done.
@@ -69,6 +77,20 @@ window.PORTFOLIO = {
       play: "https://scratch.mit.edu/projects/1445873585/embed",
       live: "https://scratch.mit.edu/projects/1445873585", source: "https://scratch.mit.edu/projects/1445873585",
       liveLabel: ["Buka di Scratch", "Open on Scratch"],
+      /* PROJECT DETAILS: write ["Indonesia", "English"]. Leave ["", ""] to hide a section for this project. */
+      details: {
+        background: ["Gim bertema Wild West yang kubuat di Scratch sambil belajar membuat gim.", "A Wild West-themed game I made in Scratch while learning how to make games."],   // from your CV: check it
+        objectives: ["Membuat gim yang menguji refleks dan cara berpikir pemain.", "Make a game that tests the player's reflexes and thinking."],   // from your card text
+        problems:   ["", ""],   // What problem or need did it solve?
+        role:       ["", ""],   // What did YOU do? Be honest, including any help from AI or teammates.
+        features:   ["", ""],   // The main things it can do.
+        process:    ["", ""],   // How you built it, step by step.
+        /* tech: automatic from tech: [...] above. Add  tech: ["...", "..."]  here only to override it. */
+        challenges: ["", ""],   // What was hard?
+        solutions:  ["", ""],   // How you solved it.
+        results:    ["", ""],   // What happened, what works now.
+        lessons:    ["", ""],   // What you learned.
+      },
     },
     {
       id: "web", cat: "web",
@@ -79,6 +101,20 @@ window.PORTFOLIO = {
       play: "https://yumikuroha5-cloud.github.io/BudiExamTest/",
       live: "https://yumikuroha5-cloud.github.io/BudiExamTest/", source: "https://yumikuroha5-cloud.github.io/BudiExamTest/",
       liveLabel: ["Buka di Github", "Open on Github"],
+      /* PROJECT DETAILS: write ["Indonesia", "English"]. Leave ["", ""] to hide a section for this project. */
+      details: {
+        background: ["Platform latihan ujian untuk membantu siswa menguji pemahaman sebelum ujian.", "An exam practice platform that helps students test their understanding before an exam."],   // from your CV: check it
+        objectives: ["Mengubah kisi-kisi menjadi soal latihan yang bisa dikerjakan kapan saja dan di mana saja.", "Turn exam syllabi into practice questions that can be done anytime and anywhere."],   // from your card text
+        problems:   ["", ""],   // What problem or need did it solve?
+        role:       ["", ""],   // What did YOU do? Be honest, including any help from AI or teammates.
+        features:   ["Mengubah kisi-kisi menjadi soal latihan interaktif. Sedang disempurnakan: pengolahan kisi-kisi yang panjang dan tampilan antarmuka.", "Turns exam syllabi into interactive practice questions. Being improved: handling long syllabi and the interface."],   // from your CV: check it
+        process:    ["", ""],   // How you built it, step by step.
+        /* tech: automatic from tech: [...] above. Add  tech: ["...", "..."]  here only to override it. */
+        challenges: ["", ""],   // What was hard?
+        solutions:  ["", ""],   // How you solved it.
+        results:    ["", ""],   // What happened, what works now.
+        lessons:    ["", ""],   // What you learned.
+      },
     },
   ],
 
@@ -87,11 +123,14 @@ window.PORTFOLIO = {
      · frame (image scan lines) · pulsar (pulsar map). Override per item with  anim: "record"  */
   fx: { web: "binary", mobile: "hydrogen", game: "record", uiux: "frame", cert: "wave" },
 
-  /* Default text for the "mission report" in project details. */
+  /* The headings of the pop-up, written ONCE and shared by every project. Their order here is the order on the page.
+     The text under each heading comes from the project's own  details  block (same key name). */
   detailFields: [
     { key: "background", label: ["Latar Belakang", "Background"] },
     { key: "objectives", label: ["Tujuan", "Objectives"] },
     { key: "problems", label: ["Masalah", "Problems"] },
+    { key: "role", label: ["Peran Saya", "My Role"] },
+    { key: "features", label: ["Fitur Utama", "Main Features"] },
     { key: "process", label: ["Proses Pengembangan", "Development Process"] },
     { key: "tech", label: ["Teknologi", "Technologies"] },
     { key: "challenges", label: ["Tantangan", "Challenges"] },
@@ -111,7 +150,7 @@ window.PORTFOLIO = {
     /* IN-PROGRESS certificate (real). When you finish it, delete  status: "ongoing"  and  progress,
        then add  img: "assets/images/certificates/your-file.jpg"  and  year: "2026". */
     { title: ["Sertifikat HTML", "HTML Certificate"], issuer: ["CoddyTech", "CoddyTech"], year: ["Sedang berlangsung", "In progress"], status: "ongoing",
-      progress: null /* EDIT: your real progress, 0 to 100 (or null to hide the bar) */ },
+      progress: 76 /* EDIT: your real progress, 0 to 100 (or null to hide the bar) */ },
     ],
   awards: [["[PLACEHOLDER] Penghargaan", "[PLACEHOLDER] Award"]],
   trainings: [["[PLACEHOLDER] Pelatihan", "[PLACEHOLDER] Training"]],
