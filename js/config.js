@@ -65,7 +65,7 @@ window.PORTFOLIO = {
       title: ["Gim Scratch Saya Western Shooter", "My Scratch Game Western Shooter"],
       desc: ["Gim yang kubuat di Scratch. Klik Mainkan untuk mencobanya langsung di sini. Game yang menguji Reflex dan pemikiran Pemain", "A game I built in Scratch. Click Play to try it right here. A game that tests the Player's Reflexes and thinking."],
       tech: ["Scratch"],
-      thumb: "asset/images/projects/Scratch1",   // Scratch's own thumbnail; or put your own image in assets/images/projects/
+      thumb: "assets/images/projects/Scratch1",   // Scratch's own thumbnail; or put your own image in assets/images/projects/
       play: "https://scratch.mit.edu/projects/1445873585/embed",
       live: "https://scratch.mit.edu/projects/1445873585", source: "https://scratch.mit.edu/projects/1445873585",
       liveLabel: ["Buka di Scratch", "Open on Scratch"],
@@ -75,7 +75,7 @@ window.PORTFOLIO = {
       title: ["ExamForgeTest", "ExamForgeTest"],
       desc: ["Platform latihan ujian interaktif yang mengubah kisi-kisi menjadi soal latihan, kapan saja dan di mana saja.", "An interactive exam practice platform that converts syllabi into practice questions, anytime and anywhere."],
       tech: ["HTML"],
-      thumb: "asset/images/projects/Exams",
+      thumb: "assets/images/projects/Exams",
       play: "https://yumikuroha5-cloud.github.io/BudiExamTest/",
       live: "https://yumikuroha5-cloud.github.io/BudiExamTest/", source: "https://yumikuroha5-cloud.github.io/BudiExamTest/",
       liveLabel: ["Buka di Github", "Open on Github"],
