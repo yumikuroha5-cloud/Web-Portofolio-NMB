@@ -150,8 +150,8 @@ window.PORTFOLIO = {
   certificates: [
     /* IN-PROGRESS certificate (real). When you finish it, delete  status: "ongoing"  and  progress,
        then add  img: "assets/images/certificates/your-file.jpg"  and  year: "2026". */
-    { title: ["Sertifikat HTML", "HTML Certificate"], issuer: ["CoddyTech", "CoddyTech"], img:"assets/images/Certificate1.pdf" year: ["2026", "2026"], 
-      progress: null /* EDIT: your real progress, 0 to 100 (or null to hide the bar) */ },
+    { title: ["Sertifikat HTML", "HTML Certificate"], issuer: ["CoddyTech", "CoddyTech"], img:"assets/images/Certificate1.pdf", year: ["2026", "2026"], 
+      progress: 100 /* EDIT: your real progress, 0 to 100 (or null to hide the bar) */ },
     ],
   awards: [["[PLACEHOLDER] Penghargaan", "[PLACEHOLDER] Award"]],
   trainings: [["[PLACEHOLDER] Pelatihan", "[PLACEHOLDER] Training"]],
