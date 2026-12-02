@@ -80,18 +80,6 @@ window.PORTFOLIO = {
       live: "https://yumikuroha5-cloud.github.io/BudiExamTest/", source: "https://yumikuroha5-cloud.github.io/BudiExamTest/",
       liveLabel: ["Buka di Github", "Open on Github"],
     },
-    {
-      id: "demo-mobile", cat: "mobile", demo: true,
-      title: ["Aplikasi Mobile (DEMO)", "Mobile App (DEMO)"],
-      desc: ["Contoh kartu aplikasi mobile. Ganti dengan proyek aslimu.", "Sample mobile app card. Replace with your real project."],
-      tech: ["Android Studio", "Kotlin"], thumb: "assets/images/projects/mobile.svg", live: "#", source: "#",
-    },
-    {
-      id: "demo-uiux", cat: "uiux", demo: true,
-      title: ["Desain UI/UX (DEMO)", "UI/UX Design (DEMO)"],
-      desc: ["Contoh kartu desain antarmuka. Ganti dengan desainmu.", "Sample interface design card. Replace with your design."],
-      tech: ["Figma"], thumb: "assets/images/projects/uiux.svg", live: "#", source: "#",
-    },
   ],
 
   /* Golden Record animation used to "decode" each thumbnail. Kinds:
