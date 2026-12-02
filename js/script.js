@@ -434,9 +434,14 @@
     renderDock(); renderChips(); renderProjects();
     $("#timeline").innerHTML = P.timeline.map((e) => `<li class="tl-item reveal"><span class="mono">${esc(t(e.type))} · ${esc(t(e.date))}</span><h3>${esc(t(e.title))}</h3><p>${esc(t(e.text))}</p></li>`).join("");
     $("#eduCard").innerHTML = [["about_school_l", t(o.school)], ["edu_program", t(o.major)], ["edu_period", t(o.period)]].map(([k, v], i) => `<div${i === 0 && o.logo ? ' class="has-logo"' : ""}>${i === 0 && o.logo ? `<img class="school-logo" src="${esc(o.logo)}" alt="${esc(t(o.school))} logo" width="56" height="56" loading="lazy" decoding="async">` : ""}<span>${esc(U(k))}</span>${esc(v)}</div>`).join("");
-    $("#certGrid").innerHTML = P.certificates.map((c, i) => c.status === "ongoing"
-      ? `<button class="card cert ongoing" type="button" data-cert="${i}"><div class="cert-ongoing"><span class="code" aria-hidden="true">&lt;/&gt;</span><span class="pill"><i></i>${esc(U("cert_ongoing"))}</span>${Number.isFinite(c.progress) ? `<span class="prog" role="img" aria-label="${esc(U("progress"))} ${c.progress}%"><b style="width:${c.progress}%"></b></span>` : ""}</div><strong>${esc(t(c.title))}</strong><small>${esc(t(c.issuer))} · ${esc(t(c.year))}</small></button>`
-      : `<button class="card cert" type="button" data-cert="${i}"><div class="fx-wrap" data-fx="${Fx.kindOf(c, "cert")}" data-key="c:${i}"><img src="${esc(c.img)}" onerror="${thumbErr}" alt="" loading="lazy" width="800" height="566">${Fx.markup("c:" + i)}</div><strong>${esc(t(c.title))}</strong><small>${esc(t(c.issuer))} · ${esc(t(c.year))}</small></button>`).join("");
+    $("#certGrid").innerHTML = P.certificates.map((c, i) => {
+      if (c.status === "ongoing") return `<button class="card cert ongoing" type="button" data-cert="${i}"><div class="cert-ongoing"><span class="code" aria-hidden="true">&lt;/&gt;</span><span class="pill"><i></i>${esc(U("cert_ongoing"))}</span>${Number.isFinite(c.progress) ? `<span class="prog" role="img" aria-label="${esc(U("progress"))} ${c.progress}%"><b style="width:${c.progress}%"></b></span>` : ""}</div><strong>${esc(t(c.title))}</strong><small>${esc(t(c.issuer))} · ${esc(t(c.year))}</small></button>`;
+      const isPdf = /\.pdf(?:[?#]|$)/i.test(c.img);
+      const media = isPdf
+        ? `<iframe class="cert-pdf" src="${esc(c.img)}" title="${esc(t(c.title))}" loading="lazy" tabindex="-1"></iframe>`
+        : `<img src="${esc(c.img)}" onerror="${thumbErr}" alt="" loading="lazy" width="800" height="566">${Fx.markup("c:" + i)}`;
+      return `<button class="card cert" type="button" data-cert="${i}"><div class="fx-wrap"${isPdf ? "" : ` data-fx="${Fx.kindOf(c, "cert")}" data-key="c:${i}"`}>${media}</div><strong>${esc(t(c.title))}</strong><small>${esc(t(c.issuer))} · ${esc(t(c.year))}</small></button>`;
+    }).join("");
     $("#awardList").innerHTML = P.awards.map((a) => `<li>${esc(t(a))}</li>`).join(""); $("#trainList").innerHTML = P.trainings.map((a) => `<li>${esc(t(a))}</li>`).join("");
     $("#awardList").closest(".card").hidden = !P.awards.length; $("#trainList").closest(".card").hidden = !P.trainings.length;
 
@@ -526,6 +531,10 @@
     const c = P.certificates[i];
     if (c.status === "ongoing") {
       $("#modalBody").innerHTML = `<div class="cert-view"><h3 id="modalTitle" style="margin-bottom:.4rem">${esc(t(c.title))}</h3><p class="mono" style="color:var(--gold)">${esc(t(c.issuer))} · ${esc(U("cert_ongoing"))}</p><p style="color:var(--muted);margin-top:1rem">${esc(U("cert_ongoing_note"))}</p>${Number.isFinite(c.progress) ? `<span class="prog" style="margin-top:1.2rem" role="img" aria-label="${c.progress}%"><b style="width:${c.progress}%"></b></span>` : ""}</div>`;
+      modal.showModal(); return;
+    }
+    if (/\.pdf(?:[?#]|$)/i.test(c.img)) {
+      $("#modalBody").innerHTML = `<div class="cert-view"><h3 id="modalTitle" style="margin-bottom:1rem">${esc(t(c.title))}</h3><iframe class="cert-pdf" src="${esc(c.img)}" title="${esc(t(c.title))}"></iframe></div>`;
       modal.showModal(); return;
     }
     $("#modalBody").innerHTML = `<div class="cert-view"><h3 id="modalTitle" style="margin-bottom:1rem">${esc(t(c.title))}</h3><div class="fx-wrap" data-fx="${Fx.kindOf(c, "cert")}"><img src="${esc(c.img)}" alt="${esc(t(c.title))}">${Fx.markup("")}</div></div>`;
