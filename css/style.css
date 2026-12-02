@@ -467,3 +467,7 @@ section[hidden] { display: none; }
 /* hide empty items (skills note left empty, empty Awards/Training cards) */
 .note:empty { display: none; }
 .card[hidden] { display: none; }
+
+/* school logo inside the Education card (shown only when owner.logo is set in config.js) */
+.edu .has-logo { display: grid; grid-template-columns: auto 1fr; column-gap: .9rem; align-items: center; }
+.school-logo { grid-row: 1 / span 2; width: 56px; height: 56px; object-fit: contain; }
