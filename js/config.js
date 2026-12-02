@@ -17,7 +17,7 @@ window.PORTFOLIO = {
   owner: {
     name: "Nur Mukti Budiman",
     photo: "assets/images/profile.jpg",          // replace the file or change the path
-    email: "yumikuroha5@gmail.com",             // TODO: your real email
+    email: "nurmuktib@gmail.com",             // TODO: your real email
     github: "https://github.com/yumikuroha5-cloud",  // TODO
     linkedin: "https://www.linkedin.com/in/your-username", // TODO
     cv: "assets/documents/CV_Nur_Mukti_Budiman.pdf",       // replace the PDF
@@ -65,7 +65,7 @@ window.PORTFOLIO = {
       title: ["Gim Scratch Saya Western Shooter", "My Scratch Game Western Shooter"],
       desc: ["Gim yang kubuat di Scratch. Klik Mainkan untuk mencobanya langsung di sini. Game yang menguji Reflex dan pemikiran Pemain", "A game I built in Scratch. Click Play to try it right here. A game that tests the Player's Reflexes and thinking."],
       tech: ["Scratch"],
-      thumb: "https://uploads.scratch.mit.edu/get_image/project/1445873585_480x360.png",   // Scratch's own thumbnail; or put your own image in assets/images/projects/
+      thumb: "asset/images/projects/scratch1",   // Scratch's own thumbnail; or put your own image in assets/images/projects/
       play: "https://scratch.mit.edu/projects/1445873585/embed",
       live: "https://scratch.mit.edu/projects/1445873585", source: "https://scratch.mit.edu/projects/1445873585",
       liveLabel: ["Buka di Scratch", "Open on Scratch"],
