@@ -144,7 +144,7 @@ window.PORTFOLIO = {
   /* Experience: don't invent achievements. Keep placeholders until real. */
   timeline: [
     { type: ["Pendidikan", "Education"], title: ["SMK Negeri 2 — Program PPLG", "SMK Negeri 2 — PPLG Program"], date: ["2026 — Sekarang", "2026 — Present"], text: ["Memulai program Pengembangan Perangkat Lunak dan Gim. Masih berlangsung.", "Started the Software and Game Development program. Still ongoing."] },
-    { type: ["Pelatihan", "Training"], title: ["Sertifikat HTML di CoddyTech", "HTML Certificate at CoddyTech"], date: ["16/11/2026", "2/12/2026"], text: ["Belajar HTML dan mendapatkan sertifikat HTML dari CoddyTech.", "Learning HTML and getting Certificate HTML certificate from CoddyTech."] },
+    { type: ["Pelatihan", "Training"], title: ["Sertifikat HTML di CoddyTech", "HTML Certificate at CoddyTech"], date: ["16/11/2026 — 2/12/2026", "16/11/2026 — 2/12/2026 — "], text: ["Belajar HTML dan mendapatkan sertifikat HTML dari CoddyTech.", "Learning HTML and getting Certificate HTML certificate from CoddyTech."] },
      ],
 
   certificates: [
