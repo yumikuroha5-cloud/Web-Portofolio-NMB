@@ -31,10 +31,10 @@ window.PORTFOLIO = {
     linkedin: "https://www.linkedin.com/in/your-username", // TODO
     cv: "assets/documents/CV_Nur_Mukti_Budiman.pdf",       // replace the PDF
     location: ["Indonesia", "Indonesia"],
-    school: ["SMK Negeri 2", "SMK Negeri 2"],   // EDIT: add the city / full school name if you want, e.g. ["SMK Negeri 2 Kota ...", "SMK Negeri 2 ... Vocational High School"]
+    school: ["SMK Negeri 2 Banjarmasin", "SMK Negeri 2 Banjarmasin"],   // EDIT: add the city / full school name if you want, e.g. ["SMK Negeri 2 Kota ...", "SMK Negeri 2 ... Vocational High School"]
     major: ["PPLG — Pengembangan Perangkat Lunak dan Gim", "PPLG — Software and Game Development"],
     period: ["2026 — Sekarang", "2026 — Present"],   // EDIT: your school years (started 2026, still ongoing)
-    now: ["Belajar HTML di CoddyTech · membuat gim di Scratch", "Learning HTML at CoddyTech · building games in Scratch"],   // EDIT: shown as "Currently" on the home section. Delete the line to hide it.
+    now: [" · membuat gim di Scratch", " · building games in Scratch"],   // EDIT: shown as "Currently" on the home section. Delete the line to hide it.
     interest: ["Programming & Game Development", "Programming & Game Development"],
   },
 
@@ -150,8 +150,8 @@ window.PORTFOLIO = {
   certificates: [
     /* IN-PROGRESS certificate (real). When you finish it, delete  status: "ongoing"  and  progress,
        then add  img: "assets/images/certificates/your-file.jpg"  and  year: "2026". */
-    { title: ["Sertifikat HTML", "HTML Certificate"], issuer: ["CoddyTech", "CoddyTech"], year: ["Sedang berlangsung", "In progress"], status: "ongoing",
-      progress: 76 /* EDIT: your real progress, 0 to 100 (or null to hide the bar) */ },
+    { title: ["Sertifikat HTML", "HTML Certificate"], issuer: ["CoddyTech", "CoddyTech"], img: "assets/images/Certificate1" year: ["2026", "2026"], status: "Finish", 
+      progress: null /* EDIT: your real progress, 0 to 100 (or null to hide the bar) */ },
     ],
   awards: [["[PLACEHOLDER] Penghargaan", "[PLACEHOLDER] Award"]],
   trainings: [["[PLACEHOLDER] Pelatihan", "[PLACEHOLDER] Training"]],
