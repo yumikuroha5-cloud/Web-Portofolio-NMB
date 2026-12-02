@@ -449,10 +449,10 @@ dialog[open] { animation: pop .3s ease; } @keyframes pop { from { opacity: 0; tr
 section[hidden] { display: none; }
 .note-grid, .quote-grid { display: grid; gap: 1.2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
 .note-grid > *, .quote-grid > * { min-width: 0; overflow-wrap: anywhere; }
-.note { display: grid; gap: .55rem; align-content: start; text-align: left; color: inherit; font: inherit; cursor: pointer; padding: 1.4rem; min-height: 44px; transition: border-color .3s; }
-.note:hover, .note:focus-visible { border-color: var(--gold); }
-.note h3 { font: 600 1.5rem/1.2 var(--serif); }
-.note p { color: var(--muted); margin: 0; }
+.note-card { display: grid; gap: .55rem; align-content: start; text-align: left; color: inherit; font: inherit; cursor: pointer; padding: 1.4rem; min-height: 44px; transition: border-color .3s; }
+.note-card:hover, .note-card:focus-visible { border-color: var(--gold); }
+.note-card h3 { font: 600 1.5rem/1.2 var(--serif); }
+.note-card p { color: var(--muted); margin: 0; }
 .note-meta { color: var(--gold); font-size: .72rem; }
 .note-tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .4rem; }
 .note-tags span { font: 500 .72rem var(--mono); color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: .15rem .5rem; }
@@ -463,3 +463,7 @@ section[hidden] { display: none; }
 .quote figcaption { display: grid; gap: .15rem; font-size: .9rem; color: var(--muted); }
 .quote figcaption b { color: var(--ink); font-weight: 600; }
 .quote-sample { justify-self: start; font: 500 .66rem var(--mono); color: var(--gold); border: 1px dashed var(--line); border-radius: 4px; padding: .15rem .5rem; }
+
+/* hide empty items (skills note left empty, empty Awards/Training cards) */
+.note:empty { display: none; }
+.card[hidden] { display: none; }
