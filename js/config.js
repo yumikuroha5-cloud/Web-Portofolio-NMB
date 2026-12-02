@@ -65,7 +65,7 @@ window.PORTFOLIO = {
       title: ["Gim Scratch Saya Western Shooter", "My Scratch Game Western Shooter"],
       desc: ["Gim yang kubuat di Scratch. Klik Mainkan untuk mencobanya langsung di sini. Game yang menguji Reflex dan pemikiran Pemain", "A game I built in Scratch. Click Play to try it right here. A game that tests the Player's Reflexes and thinking."],
       tech: ["Scratch"],
-      thumb: "asset/images/projects/scratch1",   // Scratch's own thumbnail; or put your own image in assets/images/projects/
+      thumb: "asset/images/projects/Scratch1",   // Scratch's own thumbnail; or put your own image in assets/images/projects/
       play: "https://scratch.mit.edu/projects/1445873585/embed",
       live: "https://scratch.mit.edu/projects/1445873585", source: "https://scratch.mit.edu/projects/1445873585",
       liveLabel: ["Buka di Scratch", "Open on Scratch"],
