@@ -144,13 +144,13 @@ window.PORTFOLIO = {
   /* Experience: don't invent achievements. Keep placeholders until real. */
   timeline: [
     { type: ["Pendidikan", "Education"], title: ["SMK Negeri 2 — Program PPLG", "SMK Negeri 2 — PPLG Program"], date: ["2026 — Sekarang", "2026 — Present"], text: ["Memulai program Pengembangan Perangkat Lunak dan Gim. Masih berlangsung.", "Started the Software and Game Development program. Still ongoing."] },
-    { type: ["Pelatihan", "Training"], title: ["Sertifikat HTML di CoddyTech", "HTML Certificate at CoddyTech"], date: ["Sedang berlangsung", "In progress"], text: ["Belajar HTML untuk meraih sertifikat HTML dari CoddyTech.", "Learning HTML toward an HTML certificate from CoddyTech."] },
+    { type: ["Pelatihan", "Training"], title: ["Sertifikat HTML di CoddyTech", "HTML Certificate at CoddyTech"], date: ["16/11/2026", "2/12/2026"], text: ["Belajar HTML dan mendapatkan sertifikat HTML dari CoddyTech.", "Learning HTML and getting Certificate HTML certificate from CoddyTech."] },
      ],
 
   certificates: [
     /* IN-PROGRESS certificate (real). When you finish it, delete  status: "ongoing"  and  progress,
        then add  img: "assets/images/certificates/your-file.jpg"  and  year: "2026". */
-    { title: ["Sertifikat HTML", "HTML Certificate"], issuer: ["CoddyTech", "CoddyTech"], img:"assets/images/Certificate1" year: ["2026", "2026"], 
+    { title: ["Sertifikat HTML", "HTML Certificate"], issuer: ["CoddyTech", "CoddyTech"], img:"assets/images/Certificate1.pdf" year: ["2026", "2026"], 
       progress: null /* EDIT: your real progress, 0 to 100 (or null to hide the bar) */ },
     ],
   awards: [["[PLACEHOLDER] Penghargaan", "[PLACEHOLDER] Award"]],
