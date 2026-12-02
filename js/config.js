@@ -25,6 +25,7 @@ window.PORTFOLIO = {
   owner: {
     name: "Nur Mukti Budiman",
     photo: "assets/images/profile.jpg",          // replace the file or change the path
+    logo: "assets/images/smkn2-logo.webp",
     email: "nurmuktib@gmail.com",             // TODO: your real email
     github: "https://github.com/yumikuroha5-cloud",  // TODO
     linkedin: "https://www.linkedin.com/in/your-username", // TODO
