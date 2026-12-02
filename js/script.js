@@ -438,13 +438,14 @@
       ? `<button class="card cert ongoing" type="button" data-cert="${i}"><div class="cert-ongoing"><span class="code" aria-hidden="true">&lt;/&gt;</span><span class="pill"><i></i>${esc(U("cert_ongoing"))}</span>${Number.isFinite(c.progress) ? `<span class="prog" role="img" aria-label="${esc(U("progress"))} ${c.progress}%"><b style="width:${c.progress}%"></b></span>` : ""}</div><strong>${esc(t(c.title))}</strong><small>${esc(t(c.issuer))} · ${esc(t(c.year))}</small></button>`
       : `<button class="card cert" type="button" data-cert="${i}"><div class="fx-wrap" data-fx="${Fx.kindOf(c, "cert")}" data-key="c:${i}"><img src="${esc(c.img)}" onerror="${thumbErr}" alt="" loading="lazy" width="800" height="566">${Fx.markup("c:" + i)}</div><strong>${esc(t(c.title))}</strong><small>${esc(t(c.issuer))} · ${esc(t(c.year))}</small></button>`).join("");
     $("#awardList").innerHTML = P.awards.map((a) => `<li>${esc(t(a))}</li>`).join(""); $("#trainList").innerHTML = P.trainings.map((a) => `<li>${esc(t(a))}</li>`).join("");
+    $("#awardList").closest(".card").hidden = !P.awards.length; $("#trainList").closest(".card").hidden = !P.trainings.length;
 
     $("#contactLinks").innerHTML = [
       [`mailto:${o.email}`, "mail", o.email, ""], [o.github, "github", "GitHub", ' target="_blank" rel="noopener noreferrer"'],
       [o.linkedin, "linkedin", "LinkedIn", ' target="_blank" rel="noopener noreferrer"'], [o.cv, "download", U("cv"), " download"],
-    ].map(([h, i, l, x]) => `<li><a href="${esc(h)}"${x}>${ico(i)}<span>${esc(l)}</span></a></li>`).join("");
+    ].filter(([h]) => h).map(([h, i, l, x]) => `<li><a href="${esc(h)}"${x}>${ico(i)}<span>${esc(l)}</span></a></li>`).join("");
     $("#footSocial").innerHTML = [[o.github, "github", "GitHub"], [o.linkedin, "linkedin", "LinkedIn"], [`mailto:${o.email}`, "mail", "Email"]]
-      .map(([h, i, l]) => `<a href="${esc(h)}" aria-label="${l}" target="_blank" rel="noopener noreferrer">${ico(i)}</a>`).join("");
+      .filter(([h]) => h).map(([h, i, l]) => `<a href="${esc(h)}" aria-label="${l}" target="_blank" rel="noopener noreferrer">${ico(i)}</a>`).join("");
     $("#year").textContent = new Date().getFullYear();
     renderNotes(); renderTestimonials();
     syncSoundBtn(); icons(); observeReveals(); Fx.observe();
@@ -455,9 +456,9 @@
   const blockText = (b) => (Array.isArray(b) ? t(b) : b.h ? t(b.h) : (b.list || []).map(t).join(" "));
   const readMin = (n) => Math.max(1, Math.round((n.body || []).map(blockText).join(" ").split(/\s+/).length / 180));
   function renderNotes() {
-    const sec = $("#notes"), list = (P.notes || []).slice().sort((a, b) => String(b.date).localeCompare(String(a.date)));
+    const sec = $("#notes"); if (!sec) return; const list = (P.notes || []).slice().sort((a, b) => String(b.date).localeCompare(String(a.date)));
     sec.hidden = !list.length; if (!list.length) return;
-    $("#noteGrid").innerHTML = list.map((n) => `<button class="card note reveal" type="button" data-note="${esc(n.id)}"><span class="mono note-meta">${esc(fmtDate(n.date))} · ${readMin(n)} ${esc(U("notes_min"))}</span><h3>${esc(t(n.title))}</h3><p>${esc(t(n.summary))}</p><span class="note-tags">${(n.tags || []).map((x) => `<span>${esc(x)}</span>`).join("")}</span></button>`).join("");
+    $("#noteGrid").innerHTML = list.map((n) => `<button class="card note-card reveal" type="button" data-note="${esc(n.id)}"><span class="mono note-meta">${esc(fmtDate(n.date))} · ${readMin(n)} ${esc(U("notes_min"))}</span><h3>${esc(t(n.title))}</h3><p>${esc(t(n.summary))}</p><span class="note-tags">${(n.tags || []).map((x) => `<span>${esc(x)}</span>`).join("")}</span></button>`).join("");
   }
   function openNote(id) {
     const n = (P.notes || []).find((x) => x.id === id); if (!n) return;
@@ -465,9 +466,9 @@
     $("#modalBody").innerHTML = `<article class="report note-read"><header class="report-head"><span class="mono" id="modalTitle">${esc(U("notes_kicker"))} · ${esc(fmtDate(n.date))}</span><h3>${esc(t(n.title))}</h3></header>${body}</article>`;
     modal.showModal();
   }
-  function initNotes() { $("#noteGrid").addEventListener("click", (e) => { const b = e.target.closest("[data-note]"); if (b) { Sfx.blip(660); openNote(b.dataset.note); } }); }
+  function initNotes() { const g = $("#noteGrid"); if (g) g.addEventListener("click", (e) => { const b = e.target.closest("[data-note]"); if (b) { Sfx.blip(660); openNote(b.dataset.note); } }); }
   function renderTestimonials() {   // only quotes with permission: true are shown; ?preview in the address shows sample data while the list is empty
-    const sec = $("#testimonials"); let list = (P.testimonials || []).filter((q) => q && q.permission === true);
+    const sec = $("#testimonials"); if (!sec) return; let list = (P.testimonials || []).filter((q) => q && q.permission === true);
     const sample = !list.length && /[?&]preview(=|&|$)/.test(location.search); if (sample) list = P.testimonialSamples || [];
     sec.hidden = !list.length; if (!list.length) return;
     $("#quoteGrid").innerHTML = list.map((q) => `<figure class="card quote reveal">${sample ? `<span class="quote-sample">${esc(U("greet_sample"))}</span>` : ""}<blockquote><p>\u201c${esc(t(q.quote))}\u201d</p></blockquote><figcaption><b>${esc(q.name)}</b><span>${esc(t(q.role))}</span></figcaption></figure>`).join("");
@@ -511,7 +512,7 @@
   const modal = $("#modal");
   function openProject(id) {
     const p = P.projects.find((x) => x.id === id); if (!p) return;
-    const body = P.detailFields.map((f) => `<h4>${esc(t(f.label))}</h4><p>${esc(p.details && p.details[f.key] ? t(p.details[f.key]) : f.key === "tech" ? p.tech.join(", ") : t(P.detailPlaceholder))}</p>`).join("");
+    const body = P.detailFields.map((f) => { const v = p.details && p.details[f.key] ? t(p.details[f.key]) : f.key === "tech" ? p.tech.join(", ") : ""; return v ? `<h4>${esc(t(f.label))}</h4><p>${esc(v)}</p>` : ""; }).join("");
     $("#modalBody").innerHTML = `<article class="report"><header class="report-head"><span class="mono" id="modalTitle">${esc(U("report"))} · ${esc(catLabel(p.cat))}${p.demo ? " · " + esc(U("demo_tag")) : ""}</span><h3>${esc(t(p.title))}</h3></header>${body}<div class="proj-actions" style="margin-top:1.4rem">${p.play ? `<button class="btn primary small" type="button" data-play="${esc(p.id)}">${ico("play")}${esc(U("play"))}</button>` : ""}${linkBtn(p.live, p.liveLabel ? t(p.liveLabel) : U("live"), "external-link")}${p.source !== p.live ? linkBtn(p.source, U("source"), "code") : ""}</div></article>`;
     icons(); modal.showModal();
   }
