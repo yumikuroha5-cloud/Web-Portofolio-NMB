@@ -41,12 +41,12 @@ window.PORTFOLIO = {
   /* Skills: level is 0-100. These are starting values, be honest and update as you grow. */
   skills: {
     technical: [
-      { name: "HTML", level: 37 }, { name: "Scratch", level: 60 /* EDIT: set your own level */ }, { name: "CSS", level: 10 }, { name: "JavaScript", level: 19 },
-      { name: "Python", level: 15 }, { name: "PHP", level: 15 }, { name: "Git & GitHub", level: 25 },
+      { name: "HTML", level: 37 }, { name: "Scratch", level: 45 /* EDIT: set your own level */ }, { name: "CSS", level: 10 }, { name: "JavaScript", level: 24 },
+      { name: "Python", level: 10 }, { name: "PHP", level: 10 }, { name: "Git & GitHub", level: 25 },
       { name: "Database", level: 15 },
     ],
     soft: [
-      { name: ["Komunikasi", "Communication"], level: 50 }, { name: ["Kerja Sama Tim", "Teamwork"], level: 55 },
+      { name: ["Komunikasi", "Communication"], level: 45 }, { name: ["Kerja Sama Tim", "Teamwork"], level: 55 },
       { name: ["Pemecahan Masalah", "Problem Solving"], level: 50 }, { name: ["Manajemen Waktu", "Time Management"], level: 35 },
     ],
   },
